@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light theme tokens (default). Dark overrides live on `.dark` below. */
+@theme {
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-canvas: #F5F6F8;
+  --color-surface: #FFFFFF;
+  --color-ink: #0E0F12;
+  --color-muted: #8A8F98;
+  --color-line: #E7E9ED;
+  --color-royal: #1B2CC1;
+  --color-royal-ink: #1B2CC1;
+  --color-electric: #0033FF;
+  --color-sky: #CFE3FF;
+  --color-mist: #EDEFF3;
+  --color-periwinkle: #B9C3FF;
+  --color-solid: #0E0F12;
+  --color-on-solid: #FFFFFF;
+  --color-night: #0E0F12;
+  --color-dock: #0E0F12;
+  --color-dock-active: #FFFFFF;
+  --color-dock-active-ink: #0E0F12;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-canvas: #0F172A;
+  --color-surface: #1E293B;
+  --color-ink: #F8FAFC;
+  --color-muted: #94A3B8;
+  --color-line: #334155;
+  --color-royal: #4361FF;
+  --color-royal-ink: #A9B8FF;
+  --color-electric: #5B7CFF;
+  --color-sky: #25387A;
+  --color-mist: #172036;
+  --color-periwinkle: #5468B8;
+  --color-solid: #3D5BFF;
+  --color-on-solid: #FFFFFF;
+  --color-night: #1E293B;
+  --color-dock: #1E293B;
+  --color-dock-active: #3D5BFF;
+  --color-dock-active-ink: #FFFFFF;
+}
+
+html, body { background: var(--color-canvas); }
+/* Stop iOS Safari from inflating text in landscape and rubber-banding the frame sideways. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-height: 100dvh; overscroll-behavior-x: none; }
+body {
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  font-feature-settings: "tnum" 1, "ss01" 1;
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Vibrant blue glow on accent elements — dark mode only (unlayered so it wins over utilities). */
+.dark .glow {
+  box-shadow: 0 0 0 1px rgb(120 145 255 / 0.28), 0 10px 32px -8px rgb(61 91 255 / 0.75);
+}
+.dark .glow-soft {
+  box-shadow: 0 0 0 1px rgb(120 145 255 / 0.18), 0 8px 28px -12px rgb(61 91 255 / 0.55);
+}
+.dark .elevate {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.3);
+}
+
+/* Smooth cross-fade of every color when the theme flips. Applied briefly by the theme hook. */
+html.theme-anim,
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow, stop-color, outline-color, translate, transform, left, opacity !important;
+  transition-duration: 480ms !important;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition-delay: 0s !important;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-rise { animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes digits {
+  from { opacity: 0; transform: translateY(6px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.animate-digits { animation: digits 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
